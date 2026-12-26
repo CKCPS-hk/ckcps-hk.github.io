@@ -1,585 +1,620 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="zh-TW">
+<head><script type='text/javascript' nonce='YzFUjxO2GbtkyGXZ2sfPlA==' src='https://contribution.usercontent.google.com/TRfy-70GVtspbsMwlibvJ1a0jwUsqlXnR3Wk3F-amtK__A5kDGYnmx9MOgOvJrlXNLzNK3XBLM0cYQCpoKCwP-VSv4yEPkg47vya9e1LqjJYAyTSXnDUQqymdW9lrHn1DjSWp4UVsyW__6neQdRcMXf4UUQE6klExRGvO8WQ8ZpeIAGZZOz186VbprH54nfK-fteZ0e7FRxBBp7KAoJCSFuhPaE4OYjsE5JoMRnqv4lSERnbbZiBj0fs0igdKuDHW0f-YH_EO2eHYfUZgzO9hKOEeeL4hhYLgwrBZjdGsunTIidHD0z689Ks6srPKebpngiLF2pDOsKnRIQPxS6W6yfKx1GffXFUS-jaVBzUJgVA6N9hZVBoweA61IrG9T2spfNqgm82NpM_YFj9j-z-dAWCY4ztrjoCDe2qTNWOYyp26jC4FajVr3jPGtIogS29cPdFiT3PDaQNzbN6MRR4o-5_iqm1YGhH6rn7kV7udXXqxnSiVA-_Osm0zTfuOL484KH-KeLcT17L_bsFUWu0rwHK3MUvCKMuB1DkAkTrdcgDf2mw1Gx3zzsDXNSa94F8SoLvnA1Ln9L-x34LwbaMyq54E0F2lGlI6tXqaseTjiyqYBGkdBDG5jss_62HRylBDdN83UcaCHojtVYJQZqKHdCogn5XPXYVVLYBJOv8MPaddWpcUvOf_wMAZ2t1PHGnav7Zn8AW5S-tkAEBRA'></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CKCPS WARS</title>
+    <title>CKCPS WARS - 校園互動問答系統首頁v0.72</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
         
+        /* 1. 預設：賽博朋克霓虹風格 (Cyberpunk Theme) */
         :root {
-            --primary: #00f9ff;
-            --secondary: #ff00aa;
-            --accent: #39ff14;
-            --dark: #0a0a1f;
-            --panel: #12122e;
+            --bg-gradient: linear-gradient(180deg, #060614 0%, #0a0a24 100%);
+            --header-bg: rgba(11, 11, 34, 0.85);
+            --header-border: #00f9ff;
+            --header-shadow: 0 0 25px rgba(0, 249, 255, 0.25);
+            --header-text: #ffffff;
+            --header-desc: #94a3b8;
+            --h1-font: 'Orbitron', sans-serif;
+            --h1-text-shadow: 0 0 10px #00f9ff;
+            
+            --bg-dark: #060614;
+            --card-bg: #11112a;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --primary: #00f9ff;     /* 遊戲藍 */
+            --secondary: #ff00aa;   /* 排行粉 */
+            --accent: #39ff14;      /* 教師綠 */
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --border-color: #222244;
+            --item-bg: rgba(255, 255, 255, 0.02);
+            --item-border: rgba(255, 255, 255, 0.08);
+            --placeholder-bg: rgba(0, 0, 0, 0.2);
+
+            /* 動態懸停控制變數 */
+            --game-hover-bg: rgba(0, 249, 255, 0.08);
+            --game-hover-shadow: inset 0 0 10px rgba(0, 249, 255, 0.2);
+            --rank-hover-bg: rgba(255, 0, 170, 0.08);
+            --rank-hover-shadow: inset 0 0 10px rgba(255, 0, 170, 0.2);
+            --teacher-hover-bg: rgba(57, 255, 20, 0.08);
+            --teacher-hover-shadow: inset 0 0 10px rgba(57, 255, 20, 0.2);
+
+            /* 動態標籤控制變數 */
+            --tag-game-bg: rgba(0, 249, 255, 0.15);
+            --tag-rank-bg: rgba(255, 0, 170, 0.15);
+            --tag-teacher-bg: rgba(57, 255, 20, 0.15);
         }
-        
-        body {
-            margin: 0; padding: 0;
-            font-family: 'Press Start 2P', system-ui;
-            background: linear-gradient(180deg, #0a0a1f 0%, #05050f 100%);
-            color: #fff;
-            text-align: center;
-            overflow-x: hidden;
+
+        /* 2. 圓玄學院陳國超興德小學 學校官方配色風格 (CKCPS School Theme) */
+        body.school-theme {
+            --bg-gradient: linear-gradient(180deg, #faf9f8 0%, #f0f4f7 100%); /* 圖片質感米白 */
+            --header-bg: #2d4565;       /* 圖片精準海軍藍 */
+            --header-border: #f9995d;   /* 圖片精準活力珊瑚橘 */
+            --header-shadow: 0 4px 20px rgba(45, 69, 101, 0.15);
+            --header-text: #ffffff;
+            --header-desc: #faf9f8;
+            --h1-font: "微軟正黑體", -apple-system, sans-serif;
+            --h1-text-shadow: none;
+            
+            --bg-dark: #faf9f8;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 20px rgba(45, 69, 101, 0.06);
+            --primary: #2d4565;         /* 遊戲區：海軍藍 */
+            --secondary: #f9995d;       /* 排行區：珊瑚橘 */
+            --accent: #71b2c4;          /* 教師區：晴空粉藍 */
+            --text-main: #2d4565;       /* 主要文字改為深海軍藍 */
+            --text-dim: #5d718e;        /* 說明文字改為外觀藍灰 */
+            --border-color: #cbd5e1;    /* 輕量化邊框 */
+            --item-bg: #faf9f8;         /* 選項底色 */
+            --item-border: #e2e8f0;
+            --placeholder-bg: rgba(0, 0, 0, 0.04);
+
+            /* 動態懸停控制變數 (純色淡化) */
+            --game-hover-bg: rgba(45, 69, 101, 0.06);
+            --game-hover-shadow: none;
+            --rank-hover-bg: rgba(249, 153, 93, 0.08);
+            --rank-hover-shadow: none;
+            --teacher-hover-bg: rgba(113, 178, 196, 0.08);
+            --teacher-hover-shadow: none;
+
+            /* 動態標籤控制變數 */
+            --tag-game-bg: rgba(45, 69, 101, 0.1);
+            --tag-rank-bg: rgba(249, 153, 93, 0.15);
+            --tag-teacher-bg: rgba(113, 178, 196, 0.15);
         }
-        
-        header {
-            background: #0a0a1f;
-            padding: 20px;
-            border-bottom: 4px solid var(--primary);
-            box-shadow: 0 0 20px rgba(0, 249, 255, 0.3);
-        }
-        
-        h1 {
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            font-size: clamp(26px, 6vw, 36px);
-            text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 40px var(--secondary);
+            padding: 0;
         }
-        
-        .container { 
-            max-width: 1400px; 
-            margin: 0 auto; 
-            padding: 30px 20px; 
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "微軟正黑體", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease, color 0.3s ease;
         }
-        
-        .screen { display: none; }
-        .screen.active { display: block; }
-        
-        button {
-            font-family: 'Press Start 2P', system-ui;
-            padding: 14px 28px; margin: 12px;
-            background: #12122e;
-            color: #fff;
-            border: 4px solid var(--primary);
+
+        /* 右上角控制按鈕容器 */
+        .controls-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 12px;
+        }
+
+        .control-btn {
+            padding: 10px 18px;
+            background: rgba(11, 11, 34, 0.85);
+            border: 2px solid var(--primary);
+            color: #ffffff;
+            border-radius: 30px;
             cursor: pointer;
-            transition: all 0.2s;
-            text-shadow: 0 0 8px var(--primary);
-            box-shadow: 0 0 15px rgba(0, 249, 255, 0.4);
+            font-weight: bold;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(0, 249, 255, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        button:hover { 
-            background: var(--primary); 
-            color: #000; 
+
+        .control-btn:hover {
             transform: scale(1.05);
             box-shadow: 0 0 25px var(--primary);
         }
-        
-        .section {
-            background: #12122e;
-            padding: 25px;
-            margin: 25px 0;
-            border-radius: 12px;
-            border: 3px solid var(--primary);
-            box-shadow: 0 0 20px rgba(0, 249, 255, 0.2);
+
+        /* 學校配色下的控制按鈕樣式 */
+        body.school-theme .control-btn {
+            background: #ffffff;
+            border: 2px solid #2d4565;
+            color: #2d4565;
+            box-shadow: 0 4px 12px rgba(45, 69, 101, 0.15);
         }
-        
-        .top-settings {
+        body.school-theme .control-btn:hover {
+            background: #2d4565;
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(45, 69, 101, 0.25);
+        }
+
+        header {
+            background: var(--header-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--header-border);
+            box-shadow: var(--header-shadow);
+            backdrop-filter: blur(10px);
+            color: var(--header-text);
+            transition: all 0.3s ease;
+        }
+
+        header h1 {
+            font-family: var(--h1-font);
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            text-shadow: var(--h1-text-shadow);
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        body.school-theme header h1 {
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--header-desc);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .portal-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
             display: grid;
-            gap: 25px;
-        }
-        
-        @media (min-width: 900px) {
-            .top-settings {
-                grid-template-columns: 1fr 1fr 1fr;
-            }
-        }
-        
-        select, input[type="text"] {
-            font-family: 'Press Start 2P', system-ui;
-            padding: 14px;
-            background: #0a0a1f;
-            color: #fff;
-            border: 3px solid var(--accent);
-            margin: 10px 0;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            flex: 1;
             width: 100%;
-            box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
         }
-        
-        .score {
-            font-size: 38px;
-            color: var(--accent);
-            text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
-        }
-        
-        .question {
-            background: #0a0a1f;
+
+        .portal-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
             padding: 30px;
-            border-radius: 12px;
-            margin: 20px 0;
-            min-height: 160px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .portal-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-game:hover { border-color: var(--primary); }
+        .section-rank:hover { border-color: var(--secondary); }
+        .section-teacher:hover { border-color: var(--accent); }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
             display: flex;
             align-items: center;
-            font-size: clamp(17px, 2.8vw, 21px);
-            line-height: 1.55;
-            text-align: left;
-            border: 2px solid var(--primary);
-            box-shadow: 0 0 25px rgba(0, 249, 255, 0.3);
-        }
-        
-        .option-btn {
-            padding: 18px 22px;
-            font-size: clamp(16px, 2.5vw, 19px);
-            border: 3px solid #334155;
-            background: #12122e;
-            text-align: left;
-            white-space: normal;
-            transition: all 0.2s;
-        }
-        .option-btn:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 15px var(--primary);
-            transform: translateY(-2px);
-        }
-        .option-btn.correct {
-            background: #39ff14;
-            color: #000;
-            border-color: #39ff14;
-            box-shadow: 0 0 20px #39ff14;
-        }
-        .option-btn.wrong {
-            background: #ff00aa;
-            border-color: #ff00aa;
-            box-shadow: 0 0 20px #ff00aa;
-        }
-        
-        .leaderboard {
-            background: #12122e;
-            padding: 25px;
-            border-radius: 12px;
-            border: 3px solid var(--secondary);
-            box-shadow: 0 0 20px rgba(255, 0, 170, 0.3);
+            justify-content: space-between;
         }
 
-        /* Team Grid - Always Horizontal */
-        .team-grid {
+        .section-game .section-title { color: var(--primary); border-bottom: 2px solid var(--primary); }
+        .section-rank .section-title { color: var(--secondary); border-bottom: 2px solid var(--secondary); }
+        .section-teacher .section-title { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+        .link-list {
+            list-style: none;
             display: flex;
-            flex-wrap: nowrap;
-            gap: 20px;
-            overflow-x: auto;
-            padding-bottom: 15px;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        .team-card {
-            background: #12122e;
-            border: 5px solid #334155;
-            border-radius: 12px;
-            padding: 20px;
-            position: relative;
-            min-height: 420px;
-            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
-            flex: 1 1 280px;
-            min-width: 280px;
-        }
-        
-        .progress-bar {
-            background: linear-gradient(90deg, var(--accent), var(--primary));
-            box-shadow: 0 0 15px var(--accent);
+            flex-direction: column;
+            gap: 18px;
+            height: 100%;
         }
 
-        /* New parallel layout for Game Settings + Question Source */
-        .bottom-row {
-            display: grid;
-            gap: 25px;
+        .link-item a {
+            display: flex;
+            flex-direction: column;
+            padding: 16px 20px;
+            background: var(--item-bg);
+            border: 1px solid var(--item-border);
+            border-radius: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
         }
-        
-        @media (min-width: 900px) {
-            .bottom-row {
-                grid-template-columns: 1fr 1fr;
-            }
+
+        .link-item a .title-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .link-item a .desc-text {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .section-game .link-item a:hover {
+            background: var(--game-hover-bg);
+            border-color: var(--primary);
+            box-shadow: var(--game-hover-shadow);
+            padding-left: 25px;
+        }
+        .section-rank .link-item a:hover {
+            background: var(--rank-hover-bg);
+            border-color: var(--secondary);
+            box-shadow: var(--rank-hover-shadow);
+            padding-left: 25px;
+        }
+        .section-teacher .link-item a:hover {
+            background: var(--teacher-hover-bg);
+            border-color: var(--accent);
+            box-shadow: var(--teacher-hover-shadow);
+            padding-left: 25px;
+        }
+
+        /* 預留狀態樣式 */
+        .link-item.placeholder a {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--placeholder-bg);
+            border-style: dashed;
+        }
+        .link-item.placeholder a:hover {
+            padding-left: 20px !important;
+            box-shadow: none !important;
+            background: var(--placeholder-bg) !important;
+            border-color: var(--item-border) !important;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+        }
+        body.school-theme .tag {
+            font-family: -apple-system, sans-serif;
+        }
+        .tag-game { background: var(--tag-game-bg); color: var(--primary); border: 1px solid var(--primary); }
+        .tag-rank { background: var(--tag-rank-bg); color: var(--secondary); border: 1px solid var(--secondary); }
+        .tag-teacher { background: var(--tag-teacher-bg); color: var(--accent); border: 1px solid var(--accent); }
+        .tag-wait { background: rgba(0, 0, 0, 0.1); color: var(--text-dim); }
+
+        /* ==================== 隱密式自訂密碼彈窗樣式 ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-box {
+            background: var(--card-bg);
+            border: 2px solid var(--accent); 
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: var(--card-shadow), 0 0 30px rgba(0,0,0,0.5);
+            animation: modalFadeIn 0.25s ease-out;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.93); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0 25px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--item-bg);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            letter-spacing: 4px; 
+        }
+        .modal-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+        }
+        body.school-theme .modal-input:focus {
+            box-shadow: 0 0 10px rgba(113, 178, 196, 0.2);
+        }
+        .modal-btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .modal-btn-cancel {
+            background: rgba(128, 128, 128, 0.15) !important;
+            border-color: var(--text-dim) !important;
+            color: var(--text-dim) !important;
+            box-shadow: none !important;
+        }
+        .modal-btn-cancel:hover {
+            background: rgba(128, 128, 128, 0.3) !important;
+            color: var(--text-main) !important;
+        }
+        /* ========================================================== */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(5, 5, 15, 0.02);
+            transition: all 0.3s ease;
         }
     </style>
 </head>
 <body>
+
+    <div class="controls-container">
+        <!-- 📄 新增的更新 Log 按鈕，配置新視窗打開機制與多語言對照 -->
+        <button class="control-btn" onclick="window.open('log.txt', '_blank', 'width=500,height=600,scrollbars=yes,resizable=yes')">
+            <span>📋</span>
+            <span data-zh="更新log" data-en="Update Log">更新log</span>
+        </button>
+        <button class="control-btn" onclick="toggleTheme()">
+            <span id="theme-btn-icon">🎨</span>
+            <span id="theme-btn-text"淺色主題</span>
+        </button>
+        <button class="control-btn" onclick="toggleLang()">
+            <span>🌐</span>
+            <span id="lang-btn-text">English</span>
+        </button>
+    </div>
+
     <header>
-        <h1>🏴‍☠️ CKCPS WARS 🏴‍☠️</h1>
-        <p style="margin:8px 0 0 0; font-size:15px; color:#00f9ff; text-shadow: 0 0 10px #00f9ff;">
-            CYBERPUNK NEON EDITION • P.1–P.6
-        </p>
+        <h1 id="main-title">CKCPS WARS</h1>
+        <p id="main-subtitle" data-zh="校園互動問答競賽及排名系統" data-en="Campus Interactive Quiz Competition & Ranking Portal">校園互動問答競賽與排名系統</p>
     </header>
 
-    <div class="container">
-        <!-- MENU SCREEN -->
-        <div id="menu-screen" class="screen active">
+    <main class="portal-container">
 
-            <!-- Top Settings: Teams / Subject / Level -->
-            <div class="top-settings">
-                <div class="section">
-                    <label style="color:#00f9ff;">NUMBER OF TEAMS</label><br>
-                    <select id="num-teams">
-                        <option value="2">2 Teams</option>
-                        <option value="3">3 Teams</option>
-                        <option value="4" selected>4 Teams</option>
-                    </select>
-                </div>
+        <section class="portal-section section-game">
+            <h2 class="section-title">
+                <span id="title-game" data-zh="遊戲競賽" data-en="1. Quiz Games">遊戲競賽</span>
+                <span class="tag tag-game" id="tag-game" data-zh="進入遊戲" data-en="ENTER GAME">ENTER GAME</span>
+            </h2>
+            <ul class="link-list">
+                <li class="link-item">
+                    <a href="tug2-6F.html">
+                        <div class="title-text" data-zh="CKCPS WARS 通用多學科版 <span>➔</span>" data-en="CKCPS WARS General Edition <span>➔</span>">CKCPS WARS 通用多學科版 <span>➔</span></div>
+                        <div class="desc-text" data-zh="支援單人挑戰及2-6隊多人即時對戰的綜合學科問答遊戲。" data-en="Supports Solo and 2-6 teams real-time battle for general school subjects.">支援單人挑戰及2-6隊多人即時對戰的綜合學科問答遊戲。</div>
+                    </a>
+                </li>
+                <li class="link-item">
+                    <a href="mathsv5.html">
+                        <div class="title-text" data-zh="MATHS WARS 數學專用版 <span>➔</span>" data-en="CYBERPUNK MATH Special Edition <span>➔</span>">MATHS WARS 數學專用版 <span>➔</span></div>
+                        <div class="desc-text" data-zh="2-6隊多人即時對戰，配備專屬虛擬數字鍵盤，挑戰各年級AI數學計算題。" data-en="2-6players, equipped with a dedicated virtual numeric keypad to challenge dynamic math quizzes across various grades.">支援2-6隊多人即時對戰，配備專屬虛擬數字鍵盤，挑戰各年級動態數學計算題。</div>
+                    </a>
+                </li>
+                <li class="link-item">
+                    <a href="games.html">
+                        <div class="title-text" data-zh="全新遊玩模式 <span>➔</span>" data-en="New Game Mode <span>➔</span>">全新遊玩模式 <span>➔</span></div>
+                        <div class="desc-text" data-zh="探索更多精彩刺激的互動玩法與小遊戲。" data-en="Explore more exciting interactive gameplay modes and mini-games.">探索更多精彩刺激的互動玩法與小遊戲。</div>
+                    </a>
+                </li>
+                <li class="link-item">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSceXriylb-dPsrmBcrNb-k8xca4qIuCgaJOswjSEwKAvs7GEQ/viewform?usp=dialog">
+                        <div class="title-text" data-zh="反饋 <span>➔</span>" data-en="CYBERPUNK MATH Special Edition <span>➔</span>">反饋 <span>➔</span></div>
+                        <div class="desc-text" data-zh="歡迎就題庫、系統及設計提供問題回報或建議。請以學生電郵登入。" data-en="Reports and suggestions regarding the question bank, system and design are welcome. Please use a student e-mail to login.">歡迎就題庫、系統及設計提供問題回報或建議。請以學生電郵登入。</div>
+                    </a>
+                </li>
+            </ul>
+        </section>
 
-                <div class="section">
-                    <label style="color:#00f9ff;">SUBJECT</label><br>
-                    <select id="subject">
-                        <option value="Maths">Mathematics</option>
-                        <option value="English">English</option>
-                        <option value="Science">Science</option>
-                    </select>
-                </div>
+        <section class="portal-section section-rank">
+            <h2 class="section-title">
+                <span id="title-rank" data-zh="榮譽排行" data-en="2. Honor Leaderboards">榮譽排行</span>
+                <span class="tag tag-rank" id="tag-rank" data-zh="榮譽榜單" data-en="LEADERBOARDS">LEADERBOARDS</span>
+            </h2>
+            <ul class="link-list">
+                <li class="link-item">
+                    <a href="newboard2.html">
+                        <div class="title-text" data-zh="公用資訊與排名榜 <span>➔</span>" data-en="Info & Leaderboard<span>➔</span>">公用資訊與排名榜 <span>➔</span></div>
+                        <div class="desc-text" data-zh="動態輪播各科排名榜，並整合屯門區天氣與九巴到站時間。" data-en="Displays automated updates of ranking boards, Tuen Mun weather, and KMB Bus ETA.">動態輪播各科排名榜，並整合屯門區天氣與九巴到站時間。</div>
+                    </a>
+                </li>
+                <li class="link-item">
+                    <a href="search-leaderboard.html">
+                        <div class="title-text" data-zh="手動搜尋特定排行榜 <span>➔</span>" data-en="Manual Search for Specific Leaderboards <span>➔</span>">手動搜尋特定排行榜 <span>➔</span></div>
+                        <div class="desc-text" data-zh="自訂篩選特定學科、年級 or 比賽日期的完整歷史名次排行榜。" data-en="Manually query and filter comprehensive leaderboard records by subject, grade, or event date.">自訂篩選特定學科、年級 or 比賽日期的完整歷史名次排行榜。</div>
+                    </a>
+                </li>
+                <li class="link-item">
+                    <a href="profile2.html">
+                        <div class="title-text" data-zh="個人數據 <span>➔</span>" data-en="Personal Data <span>➔</span>">個人數據 <span>➔</span></div>
+                        <div class="desc-text" data-zh="登入並檢視自己的個人成績、能力數據及成就。" data-en="Login to view your own data and archievements.">登入並檢視自己的個人成績、能力數據及成就。</div>
+                    </a>
+                </li>
+            </ul>
+        </section>
 
-                <div class="section">
-                    <label style="color:#00f9ff;">LEVEL</label><br>
-                    <select id="level">
-                        <option value="P1">P.1</option>
-                        <option value="P2">P.2</option>
-                        <option value="P3">P.3</option>
-                        <option value="P4">P.4</option>
-                        <option value="P5">P.5</option>
-                        <option value="P6" selected>P.6</option>
-                    </select>
-                </div>
-            </div>
+        <section class="portal-section section-teacher">
+            <h2 class="section-title">
+                <span id="title-teacher" data-zh="教師後台" data-en="3. Teacher Console">教師後台</span>
+                <span class="tag tag-teacher" id="tag-teacher" data-zh="教師專用" data-en="TEACHER ONLY">TEACHER ONLY</span>
+            </h2>
+            <ul class="link-list">
+                <li class="link-item">
+                    <a onclick="verifyTeacherAccess('https://docs.google.com/spreadsheets/d/1xly88OIf729MRzMSuP0_izC-fBev-A59Hwwku87Ncqo/edit?gid=149464893#gid=149464893', true)">
+                        <div class="title-text" data-zh="管理與查看系統題庫 <span>➔</span>" data-en="Manage & View System Question Bank <span>➔</span>">管理與查看系統題庫 <span>➔</span></div>
+                        <div class="desc-text" data-zh="檢視現有 CSV 題目設定（包含題目文字、選項、限時及正確答案編號）。" data-en="Review the current CSV exam setups (including texts, question details, timers, and answer indices).">檢視現有 CSV 題目設定（包含題目文字、選項、限時及正確答案編號）。</div>
+                    </a>
+                </li>
+                <li class="link-item">
+                    <a onclick="verifyTeacherAccess('https://docs.google.com/spreadsheets/d/1lwPiw4WVCorhjgpHycsahXoaPGPPZ7XR9OWWoImZq5g/edit?gid=0#gid=0', true)">
+                        <div class="title-text" data-zh="線上查看學生紀錄 <span>➔</span>" data-en="View Student Records <span>➔</span>">線上查看學生紀錄 <span>➔</span></div>
+                        <div class="desc-text" data-zh="直接打開 Google Sheets 雲端試算表，即時查閱所有學生的歷程答題紀錄、時間與得分統計。" data-en="Open the Google Sheets cloud spreadsheet directly to inspect real-time student answer logs, timestamps, and score statistics.">直接打開 Google Sheets 雲端試算表，即時查閱所有學生的歷程答題紀錄、時間與得分統計。</div>
+                    </a>
+                </li>
+            </ul>
+        </section>
 
-            <!-- Parallel Row: Game End Condition (Left) + Question Source (Right) -->
-            <div class="bottom-row">
+    </main>
 
-                <!-- Game End Condition -->
-                <div class="section game-settings">
-                    <label style="color:#ff00aa;">GAME END CONDITION</label><br>
-                    <select id="end-mode" onchange="toggleEndOptions()">
-                        <option value="score">First to Score</option>
-                        <option value="time">Timed Game</option>
-                    </select><br><br>
-                    
-                    <div id="score-options">
-                        <label style="color:#ff00aa;">TARGET SCORE TO WIN</label><br>
-                        <select id="target-score">
-                            <option value="50">50 points</option>
-                            <option value="80">80 points</option>
-                            <option value="100" selected>100 points</option>
-                            <option value="150">150 points</option>
-                            <option value="200">200 points</option>
-                        </select>
-                    </div>
-                    
-                    <div id="time-options" style="display:none;">
-                        <label style="color:#ff00aa;">GAME DURATION</label><br>
-                        <select id="game-time">
-                            <option value="5">5 minutes</option>
-                            <option value="8">8 minutes</option>
-                            <option value="10" selected>10 minutes</option>
-                            <option value="15">15 minutes</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Question Source -->
-                <div class="section">
-                    <h3 style="margin:10px 0 20px 0; color:#39ff14; text-shadow: 0 0 15px #39ff14;">📂 QUESTION SOURCE</h3>
-                    
-                    <button onclick="document.getElementById('csv-upload').click()" style="width:100%; max-width:420px; border-color:#39ff14; box-shadow: 0 0 20px #39ff14;">
-                        📁 UPLOAD LOCAL CSV
-                    </button>
-                    <input type="file" id="csv-upload" accept=".csv" style="display:none;">
-                    
-                    <div style="margin:25px 0; color:#ff00aa;">— OR —</div>
-                    
-                    <label style="color:#39ff14;">GOOGLE DRIVE PUBLIC LINK</label><br>
-                    <input type="text" id="gdrive-link" placeholder="https://drive.google.com/file/d/XXXX/view">
-                    <button onclick="loadFromGoogleDrive()" style="width:100%; max-width:420px; background:#ff00aa; border-color:#ff00aa; box-shadow: 0 0 20px #ff00aa;">
-                        🔗 LOAD FROM GOOGLE DRIVE
-                    </button>
-                </div>
-
-            </div>
-
-            <button onclick="startGame()" style="font-size:26px; padding:26px 60px; margin-top:30px; border-color:#39ff14; box-shadow: 0 0 30px #39ff14;">
-                🚀 START BATTLE!
-            </button>
-        </div>
-
-        <!-- GAME SCREEN -->
-        <div id="game-screen" class="screen">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
-                <strong id="game-info" style="color:#00f9ff;"></strong>
-                <div>
-                    <span id="timer-display" style="font-size:18px; background:#12122e; padding:10px 18px; border-radius:8px; border:2px solid #ff00aa; display:none;"></span>
-                    <button onclick="endGame()">END GAME</button>
-                </div>
-            </div>
-
-            <div id="team-grid" class="team-grid"></div>
-
-            <div class="leaderboard">
-                <h3 style="color:#ff00aa; text-shadow: 0 0 15px #ff00aa;">🏆 LEADERBOARD 🏆</h3>
-                <div id="leaderboard" style="text-align:left; max-width:700px; margin:0 auto;"></div>
+    <!-- 密碼彈窗組件保留，方便日後隨時恢復使用 -->
+    <div id="teacher-pwd-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-title" id="modal-title-text" data-zh="🔐 請輸入教師認證密碼" data-en="🔐 Please enter Teacher Password">🔐 請輸入教師認證密碼</div>
+            <input type="password" id="modal-password-input" class="modal-input" placeholder="••••••">
+            <div class="modal-btn-group">
+                <button class="control-btn" onclick="submitTeacherAuth()" id="modal-btn-confirm" data-zh="確認" data-en="Confirm">確認</button>
+                <button class="control-btn modal-btn-cancel" onclick="closeTeacherAuthModal()" id="modal-btn-cancel" data-zh="取消" data-en="Cancel">取消</button>
             </div>
         </div>
     </div>
 
+    <footer id="footer-text" data-zh="&copy; 2026 CKCPS WARS. 所有系統組件運行正常。" data-en="&copy; 2026 CKCPS WARS. All System Components Operational.">
+        &copy; 2026 CKCPS WARS. 所有系統組件運行正常。
+    </footer>
+
     <script>
-        // ==================== FULL GAME SCRIPT ====================
-        let questionsDB = { /* Paste your full default questions here */ };
-        let customQuestions = [];
-        let currentSubject = '', currentLevel = '', teams = [], currentQuestions = [];
-        let gameInterval = null, endMode = 'score', targetScore = 100, gameEndTime = null;
+        let currentLang = 'zh';     
+        let currentTheme = 'cyber'; 
 
-        function toggleEndOptions() {
-            const mode = document.getElementById('end-mode').value;
-            document.getElementById('score-options').style.display = mode === 'score' ? 'block' : 'none';
-            document.getElementById('time-options').style.display = mode === 'time' ? 'block' : 'none';
+        let pendingUrl = '';
+        let pendingOpenInNewTab = false;
+
+        function toggleTheme() {
+            currentTheme = (currentTheme === 'cyber') ? 'school' : 'cyber';
+            updateUI();
         }
 
-        async function loadFromGoogleDrive() {
-            const link = document.getElementById('gdrive-link').value.trim();
-            if (!link) return alert("Please paste a Google Drive link");
-            
-            let fileId = '';
-            if (link.includes('/file/d/')) fileId = link.split('/file/d/')[1].split('/')[0];
-            else if (link.includes('id=')) fileId = link.split('id=')[1].split('&')[0];
-            
-            if (!fileId) return alert("Invalid Google Drive link");
-
-            const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
-            try {
-                const res = await fetch(directUrl);
-                const csvText = await res.text();
-                customQuestions = parseCSV(csvText);
-                alert(customQuestions.length > 0 ? `✅ Loaded ${customQuestions.length} questions from Google Drive!` : "No valid questions found");
-            } catch (e) {
-                alert("❌ Cannot load from Google Drive. Make sure it's shared publicly.");
-            }
+        function toggleLang() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            updateUI();
         }
 
-        async function startGame() {
-            const numTeams = parseInt(document.getElementById('num-teams').value);
-            currentSubject = document.getElementById('subject').value;
-            currentLevel = document.getElementById('level').value;
-            endMode = document.getElementById('end-mode').value;
-            targetScore = parseInt(document.getElementById('target-score').value);
-
-            const fileInput = document.getElementById('csv-upload');
-
-            if (fileInput.files.length > 0) {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    customQuestions = parseCSV(e.target.result);
-                    initTeams(numTeams);
-                };
-                reader.readAsText(fileInput.files[0]);
-            } else if (customQuestions.length > 0) {
-                initTeams(numTeams);
+        function updateUI() {
+            const body = document.body;
+            
+            if (currentTheme === 'school') {
+                body.classList.add('school-theme');
             } else {
-                customQuestions = [];
-                initTeams(numTeams);
+                body.classList.remove('school-theme');
             }
-        }
-
-        function initTeams(numTeams) {
-            teams = [];
-            currentQuestions = [];
-            for (let i = 0; i < numTeams; i++) {
-                teams.push({
-                    id: i + 1,
-                    name: `Team ${String.fromCharCode(65 + i)}`,
-                    score: 0,
-                    color: ['#f87171', '#60a5fa', '#facc15', '#a78bfa'][i]
-                });
-                currentQuestions.push(getRandomQuestion());
-            }
-
-            document.getElementById('menu-screen').classList.remove('active');
-            document.getElementById('game-screen').classList.add('active');
-
-            renderAllTeams();
-            updateLeaderboard();
-
-            if (endMode === 'time') {
-                const minutes = parseInt(document.getElementById('game-time').value);
-                gameEndTime = Date.now() + minutes * 60 * 1000;
-                document.getElementById('timer-display').style.display = 'inline';
-                startTimer();
-            }
-        }
-
-        function parseCSV(csvText) {
-            const lines = csvText.trim().split('\n');
-            const questions = [];
-            for (let i = 1; i < lines.length; i++) {
-                if (!lines[i].trim()) continue;
-                const row = parseCSVLine(lines[i]);
-                if (row.length < 3) continue;
-                const qText = row[1];
-                const opts = [];
-                for (let j = 2; j <= 5; j++) if (row[j] && row[j].trim()) opts.push(row[j].trim());
-                const correctIdx = parseInt(row[row.length - 1]) - 1;
-                if (opts.length >= 2 && !isNaN(correctIdx) && correctIdx < opts.length) {
-                    questions.push({ q: qText, options: opts, ans: correctIdx });
-                }
-            }
-            return questions;
-        }
-
-        function parseCSVLine(line) {
-            const result = [];
-            let current = '', inQuotes = false;
-            for (let i = 0; i < line.length; i++) {
-                const char = line[i];
-                if (char === '"') inQuotes = !inQuotes;
-                else if (char === ',' && !inQuotes) { result.push(current.trim()); current = ''; }
-                else current += char;
-            }
-            result.push(current.trim());
-            return result;
-        }
-
-        function getRandomQuestion() {
-            let pool = customQuestions.length > 0 ? customQuestions : 
-                       (questionsDB[currentSubject] && questionsDB[currentSubject][currentLevel]) || [];
-            if (pool.length === 0) return {q: "No questions available", options: ["A","B","C","D"], ans: 0};
-
-            const original = pool[Math.floor(Math.random() * pool.length)];
-            const shuffled = [...original.options];
-            const correctText = shuffled[original.ans];
             
-            for (let i = shuffled.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-            }
-            return { q: original.q, options: shuffled, ans: shuffled.indexOf(correctText) };
-        }
-
-        function renderAllTeams() {
-            const grid = document.getElementById('team-grid');
-            grid.innerHTML = '';
-            teams.forEach((team, index) => {
-                const card = document.createElement('div');
-                card.className = `team-card team-${team.id}`;
-                card.id = `team-card-${team.id}`;
-                card.innerHTML = `
-                    <div class="team-header">
-                        <div class="team-name" style="color:${team.color}">${team.name}</div>
-                        <div class="score" id="score-${team.id}">${team.score}</div>
-                    </div>
-                    <div class="progress-container">
-                        <div class="progress-bar" id="progress-${team.id}" style="width:0%"></div>
-                    </div>
-                    <div class="question" id="qtext-${team.id}">${currentQuestions[index].q}</div>
-                    <div class="options" id="options-${team.id}"></div>
-                    <div class="status" id="status-${team.id}"></div>
-                `;
-                grid.appendChild(card);
-
-                const optsDiv = document.getElementById(`options-${team.id}`);
-                currentQuestions[index].options.forEach((opt, i) => {
-                    const btn = document.createElement('button');
-                    btn.className = 'option-btn';
-                    btn.textContent = `${String.fromCharCode(65+i)}. ${opt}`;
-                    btn.onclick = () => handleAnswer(team.id, i, index);
-                    optsDiv.appendChild(btn);
-                });
+            const translatableElements = document.querySelectorAll('[data-zh]');
+            translatableElements.forEach(el => {
+                const targetText = el.getAttribute('data-' + currentLang);
+                if (targetText) {
+                    el.innerHTML = targetText;
+                }
             });
-        }
-
-        function handleAnswer(teamId, selectedIndex, teamIndex) {
-            const q = currentQuestions[teamIndex];
-            const isCorrect = selectedIndex === q.ans;
-            const statusEl = document.getElementById(`status-${teamId}`);
-            const buttons = document.querySelectorAll(`#options-${teamId} .option-btn`);
-
-            buttons.forEach((btn, idx) => {
-                btn.disabled = true;
-                if (idx === q.ans) btn.classList.add('correct');
-                if (idx === selectedIndex && !isCorrect) btn.classList.add('wrong');
-            });
-
-            if (isCorrect) {
-                teams[teamIndex].score += 10;
-                statusEl.innerHTML = `<span style="color:#39ff14">✅ CORRECT! +10</span>`;
+            
+            const mainTitle = document.getElementById('main-title');
+            if (currentLang === 'zh') {
+                mainTitle.innerText = (currentTheme === 'school') ? "圓玄學院陳國超興德小學 問答系統平台" : "CKCPS WARS";
             } else {
-                statusEl.innerHTML = `<span style="color:#ff00aa">❌ Wrong. Answer: ${String.fromCharCode(65 + q.ans)}</span>`;
+                mainTitle.innerText = (currentTheme === 'school') ? "YYI Chan Kwok Chiu Hing Tak Primary School Quiz Portal" : "CKCPS WARS";
             }
-
-            document.getElementById(`score-${teamId}`).textContent = teams[teamIndex].score;
-            const progress = Math.min((teams[teamIndex].score / 300) * 100, 100);
-            document.getElementById(`progress-${teamId}`).style.width = `${progress}%`;
-
-            updateLeaderboard();
-
-            if (endMode === 'score' && teams[teamIndex].score >= targetScore) {
-                setTimeout(() => {
-                    alert(`🎉 ${teams[teamIndex].name} WINS!`);
-                    endGame();
-                }, 800);
-                return;
+            
+            const themeText = document.getElementById('theme-btn-text');
+            const themeIcon = document.getElementById('theme-btn-icon');
+            if (currentTheme === 'school') {
+                themeText.innerText = (currentLang === 'zh') ? "深色主題" : "Switch to Cyberpunk";
+                themeIcon.innerText = "🌌";
+            } else {
+                themeText.innerText = (currentLang === 'zh') ? "淺色主題" : "Switch to School Style";
+                themeIcon.innerText = "🎨";
             }
-
-            setTimeout(() => {
-                currentQuestions[teamIndex] = getRandomQuestion();
-                const qEl = document.getElementById(`qtext-${teamId}`);
-                const optsDiv = document.getElementById(`options-${teamId}`);
-                const statusEl2 = document.getElementById(`status-${teamId}`);
-
-                qEl.textContent = currentQuestions[teamIndex].q;
-                statusEl2.innerHTML = '';
-                optsDiv.innerHTML = '';
-
-                currentQuestions[teamIndex].options.forEach((opt, i) => {
-                    const btn = document.createElement('button');
-                    btn.className = 'option-btn';
-                    btn.textContent = `${String.fromCharCode(65+i)}. ${opt}`;
-                    btn.onclick = () => handleAnswer(teamId, i, teamIndex);
-                    optsDiv.appendChild(btn);
-                });
-            }, 1600);
+            
+            const langText = document.getElementById('lang-btn-text');
+            langText.innerText = (currentLang === 'zh') ? "English" : "繁體中文";
         }
 
-        function updateLeaderboard() {
-            const sorted = [...teams].sort((a,b) => b.score - a.score);
-            let html = '';
-            sorted.forEach((t, i) => {
-                html += `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155;">
-                    <span><strong>#${i+1}</strong> ${t.name}</span>
-                    <span style="color:#39ff14;font-weight:bold;">${t.score} pts</span>
-                </div>`;
-            });
-            document.getElementById('leaderboard').innerHTML = html;
+        /**
+         * 🔓 修正：重新啟用密碼彈窗驗證邏輯
+         */
+        function verifyTeacherAccess(url, openInNewTab) {
+            pendingUrl = url;
+            pendingOpenInNewTab = openInNewTab;
+            // 清空舊的輸入並顯示彈窗
+            document.getElementById('modal-password-input').value = '';
+            document.getElementById('teacher-pwd-modal').style.display = 'flex';
+            document.getElementById('modal-password-input').focus();
         }
 
-        function endGame() {
-            if (!confirm("End game and return to menu?")) return;
-            if (gameInterval) clearInterval(gameInterval);
-            document.getElementById('game-screen').classList.remove('active');
-            document.getElementById('menu-screen').classList.add('active');
-            document.getElementById('csv-upload').value = '';
-            document.getElementById('timer-display').style.display = 'none';
+        function closeTeacherAuthModal() {
+            document.getElementById('teacher-pwd-modal').style.display = 'none';
+            pendingUrl = '';
+            pendingOpenInNewTab = false;
         }
 
-        function startTimer() {
-            if (gameInterval) clearInterval(gameInterval);
-            gameInterval = setInterval(() => {
-                const remaining = Math.ceil((gameEndTime - Date.now()) / 1000);
-                if (remaining <= 0) {
-                    clearInterval(gameInterval);
-                    endGame(true);
-                    return;
+        /**
+         * 🔐 驗證密碼：使用 Base64 解密隱藏的密碼進行比對
+         */
+        function submitTeacherAuth() {
+            const pwd = document.getElementById('modal-password-input').value.trim();
+            if (!pwd) return;
+
+            // 'Q2tjdGVhY2hlcg==' 是密碼 'Ckcteacher' 的 Base64 編碼
+            const secureToken = atob('Q2tjdGVhY2hlcg==');
+
+            if (pwd === secureToken) {
+                const target = pendingUrl;
+                const inNewTab = pendingOpenInNewTab;
+                closeTeacherAuthModal();
+
+                if (inNewTab) {
+                    window.open(target, '_blank');
+                } else {
+                    window.location.href = target;
                 }
-                const min = Math.floor(remaining / 60);
-                const sec = remaining % 60;
-                document.getElementById('timer-display').textContent = `TIME: ${min}:${sec < 10 ? '0'+sec : sec}`;
-            }, 1000);
+            } else {
+                const failMsg = (currentLang === 'zh') ? "❌ 密碼錯誤！拒絕存取。" : "❌ Invalid password! Access denied.";
+                alert(failMsg);
+                document.getElementById('modal-password-input').value = '';
+                document.getElementById('modal-password-input').focus();
+            }
         }
 
-        document.addEventListener('keydown', e => {
-            if (!document.getElementById('game-screen').classList.contains('active')) return;
-            const key = e.key.toUpperCase();
-            if (!['A','B','C','D'].includes(key)) return;
-            const idx = key.charCodeAt(0) - 65;
-            teams.forEach(team => {
-                const opts = document.getElementById(`options-${team.id}`);
-                if (opts && !opts.querySelector('button[disabled]')) {
-                    const btns = opts.querySelectorAll('.option-btn');
-                    if (btns[idx]) btns[idx].click();
-                }
-            });
+        document.getElementById('modal-password-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                submitTeacherAuth();
+            }
         });
-
-        window.onload = () => toggleEndOptions();
     </script>
+
 </body>
 </html>
